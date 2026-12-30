@@ -1,0 +1,68 @@
+audio:
+  fs_proc: 16000
+  ref_dist_m: 1.0
+  min_dist_m: 1.0
+  excess_atten_db_per_m: 0.05
+  noise_alpha: 0.0
+  bank_manifest: assets/audio_bank/manifest.yaml
+  use_bank: false
+  require_real: false
+  allow_synthetic_fallback: true
+vibration:
+  fs: 500
+  noise_rms: 0.0005
+  step_gain: 0.001
+  spread_exp: 1.0
+  ground_atten_per_m: 0.06
+  min_dist_m: 1.0
+  impulse_tau_s: 0.05
+vision:
+  heading_deg: 90
+  fov_deg: 100
+  range_m: 60.0
+  p_detect_base: 0.9
+  d_scale_m: 40.0
+  self_conf: 0.8
+  confusion:
+    boar:
+    - 0.75
+    - 0.08
+    - 0.1
+    - 0.07
+    - 0.0
+    - 0.0
+    dog:
+    - 0.05
+    - 0.7916666666666666
+    - 0.05277777777777778
+    - 0.10555555555555556
+    - 0.0
+    - 0.0
+    bovine:
+    - 0.015
+    - 0.02030902777777778
+    - 0.9137065972222222
+    - 0.050984375
+    - 0.0
+    - 0.0
+    small_ruminant:
+    - 0.035
+    - 0.10376344086021505
+    - 0.08301075268817204
+    - 0.7782258064516129
+    - 0.0
+    - 0.0
+    human:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.95
+    - 0.05
+    machinery:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.03
+    - 0.97

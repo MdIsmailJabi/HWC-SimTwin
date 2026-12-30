@@ -1,0 +1,2 @@
+mode: replay                 # real recordings replayed through the pipeline; audio-only stream
+audio: {use_bank: true, require_real: true, allow_synthetic_fallback: false}

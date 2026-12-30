@@ -1,0 +1,8 @@
+name: s04_hard_negative         # negative scenario: human + tractor pass, dog present
+kind: sim
+duration_s: 240
+dog: {present: true}
+agents: []
+distractors:
+  - {id: human1, species: human, t_start: 50, t_end: 130, path: [[5, 8], [95, 8]]}
+  - {id: tractor1, species: tractor, t_start: 100, t_end: 190, path: [[100, 12], [0, 12]]}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hwc-simtwin"
+version = "0.1.0"
+description = "HWC-SimTwin: hybrid digital twin / sim-to-real research platform (V0.1)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "pyyaml", "soundfile", "jsonschema"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+ai = ["torch", "librosa", "opencv-python"]  # not needed by V0.1 core
+
+[project.scripts]
+hwc-sim = "hwc_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src/hwc_ai", "src/hwc_core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

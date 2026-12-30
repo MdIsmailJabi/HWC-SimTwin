@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+title: "HWC-SimTwin"
+message: "Please cite this software if you use it. Authors/DOI to be completed by the project owner."
+type: software
+version: 0.1.0
+authors:
+  - name: "unknown (to be completed)"

@@ -1,0 +1,1 @@
+STATUS: not implemented. The V0.1 logic for this stage lives in src/hwc_core and src/hwc_ai (ROS-free, tested). A thin ROS 2 node wrapper is the next step; needs a ROS 2 Jazzy machine to build and test.

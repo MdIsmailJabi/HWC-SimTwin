@@ -1,0 +1,16 @@
+decision:                   # all thresholds are provisional research parameters
+  suspect_p: 0.5
+  suspect_hold_steps: 1
+  confirm_p: 0.7
+  max_uncertainty_confirm: 0.5
+  min_agreeing_modalities: 2   # never intervene on a single sensor
+  agree_f: 0.5
+  confirm_steps: 2
+  verify_timeout_steps: 30
+  clear_p: 0.3
+  clear_steps: 6
+  intervene_steps: 6           # logical/simulated UAV action only in V0.1
+  observe_steps: 12
+  max_interventions: 3
+  return_steps: 10
+  dock_steps: 5

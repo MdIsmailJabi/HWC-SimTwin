@@ -1,0 +1,55 @@
+"""Fixed and reliability-weighted fusion: F = sum_m w_m f_m (not claimed novel)."""
+from __future__ import annotations
+
+from typing import Mapping
+
+from ..types import FusionResult, ModalityEvidence
+from ..uncertainty.uncertainty import combined_uncertainty
+
+
+def _aggregate_species(evs: list[ModalityEvidence], w: Mapping[str, float]) -> tuple[str, float]:
+    tot: dict[str, float] = {}
+    for e in evs:
+        s = sum(e.class_scores.values())
+        if s <= 0:
+            continue
+        for g, v in e.class_scores.items():
+            tot[g] = tot.get(g, 0.0) + w[e.modality] * v / s
+    if not tot:
+        return "unknown", 0.0
+    z = sum(tot.values())
+    g = max(tot, key=tot.get)
+    return g, tot[g] / z
+
+
+def fuse(evidence: Mapping[str, ModalityEvidence | None], t: float, method: str, fcfg: Mapping,
+         ucfg: Mapping, agree_f: float) -> FusionResult:
+    """method: 'fixed_fusion' or 'adaptive_fusion'. Missing modalities are None or available=False."""
+    mods = list(fcfg["modalities"])
+    active_evs = [e for m in mods if (e := evidence.get(m)) is not None and e.available]
+    active = [e.modality for e in active_evs]
+    missing = [m for m in mods if m not in active]
+    if not active_evs:
+        return FusionResult(t, fcfg["prior_p"], "unknown", 0.0, {}, [], missing, {}, {}, 1.0, 0, method)
+
+    if method == "fixed_fusion":
+        raw = {e.modality: float(fcfg["fixed_weights"][e.modality]) for e in active_evs}
+        if not fcfg.get("fixed_renormalize", True):
+            w = raw  # missing modalities contribute zero mass
+        else:
+            s = sum(raw.values()); w = {k: v / s for k, v in raw.items()}
+    elif method == "adaptive_fusion":
+        a = fcfg["adaptive"]
+        raw = {e.modality: a["trust"][e.modality] * max(e.quality, a["eps"]) ** a["gamma"] for e in active_evs}
+        s = sum(raw.values()); w = {k: v / s for k, v in raw.items()}
+    else:
+        raise ValueError(f"unknown fusion method {method!r}")
+
+    p = sum(w[e.modality] * e.f for e in active_evs)
+    p = min(max(p, 0.0), 1.0)
+    f = {e.modality: e.f for e in active_evs}
+    q = {e.modality: e.quality for e in active_evs}
+    u = combined_uncertainty(p, list(f.values()), [w[m] for m in f], list(q.values()), len(mods), ucfg)
+    species, conf = _aggregate_species(active_evs, w)
+    n_agree = sum(1 for e in active_evs if e.f >= agree_f)
+    return FusionResult(t, p, species, conf, w, active, missing, q, f, u, n_agree, method)

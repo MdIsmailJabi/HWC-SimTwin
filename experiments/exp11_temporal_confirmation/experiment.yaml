@@ -1,0 +1,29 @@
+﻿experiment_id: exp11_temporal_confirmation
+
+include:
+  - configs/default.yaml
+  - configs/animals/species.yaml
+  - configs/sensors/sensors.yaml
+  - configs/ai/evidence_fusion.yaml
+  - configs/decision/decision.yaml
+
+mode: synthetic
+closed_loop: true
+
+scenarios:
+  - s01_boar_only
+  - s02_boar_with_dog
+  - s03_domestic_only
+  - s04_hard_negative
+  - s05_boar_and_cattle
+
+degradations:
+  - clean
+
+methods:
+  - max_fusion
+
+seeds: [3, 4, 5]
+
+decision_overrides:
+  confirm_steps: [1, 2, 3, 4]

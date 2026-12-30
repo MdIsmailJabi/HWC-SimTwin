@@ -1,0 +1,7 @@
+name: s02_boar_with_dog
+kind: sim
+duration_s: 240
+dog: {present: true}
+agents:
+  - {id: boar1, species: wild_boar, start_s: 40, entry_x: 55}
+distractors: []

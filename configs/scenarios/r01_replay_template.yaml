@@ -1,0 +1,6 @@
+# TEMPLATE for replay mode. Requires an audio bank manifest with real clips.
+name: r01_replay_template
+kind: replay
+duration_s: 60
+events:
+  - {clip_id: REPLACE_WITH_BANK_CLIP_ID, start_s: 20, end_s: 40, distance_m: 5.0, gain_db: 0.0, wildlife: true}

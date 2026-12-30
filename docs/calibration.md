@@ -1,0 +1,2 @@
+# Calibration (planned)
+All constants in `configs/animals`, `configs/sensors`, `configs/ai` are **provisional assumptions**. Replacement plan: measured audio attenuation/noise floors, geophone step response and ground attenuation, camera detection curves, animal speeds/dwell times from field logs; then recalibrate estimators and decision thresholds on development sites and evaluate on held-out sites.

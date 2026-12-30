@@ -1,0 +1,4 @@
+# Audio bank manifest. NO recordings are shipped. Add real WAVs + provenance here.
+# Required per clip: id, path, species, source_type (public_real|field_real|replayed_real|synthetic)
+# Optional: creator, dataset, original_filename, license (default "unknown"), location, date, start_s, end_s
+clips: []

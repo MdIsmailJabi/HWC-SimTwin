@@ -1,0 +1,97 @@
+# ALL VALUES ARE DOCUMENTED ASSUMPTIONS (provisional) until calibrated by real data.
+groups: [boar, dog, bovine, small_ruminant, human, machinery]
+wild_groups: [boar]
+species:
+  wild_boar:
+    role: wild
+    group: boar
+    mass_kg: 80
+    speeds: {APPROACH: 1.2, ENTER: 1.0, MOVE: 0.8, FEED: 0.1, RETREAT: 2.5}
+    stride_m: 0.7
+    vocal_prob: {APPROACH: 0.03, ENTER: 0.05, MOVE: 0.08, FEED: 0.05, RETREAT: 0.15}
+    audio_gain_db: 0.0
+    synthetic_audio_band_hz: [120, 800]
+    vib_fc_hz: 27
+  cow:
+    role: domestic
+    group: bovine
+    mass_kg: 450
+    speeds: {MOVE: 0.5, EXIT: 0.6}
+    stride_m: 1.0
+    vocal_prob: {MOVE: 0.01, GRAZE: 0.01, EXIT: 0.02}
+    audio_gain_db: 3.0
+    synthetic_audio_band_hz: [80, 500]
+    vib_fc_hz: 17
+  buffalo:
+    role: domestic
+    group: bovine
+    mass_kg: 600
+    speeds: {MOVE: 0.5, EXIT: 0.6}
+    stride_m: 1.1
+    vocal_prob: {MOVE: 0.01, GRAZE: 0.01, EXIT: 0.02}
+    audio_gain_db: 3.0
+    synthetic_audio_band_hz: [70, 450]
+    vib_fc_hz: 16
+  goat:
+    role: domestic
+    group: small_ruminant
+    mass_kg: 40
+    speeds: {MOVE: 0.6, EXIT: 0.7}
+    stride_m: 0.5
+    vocal_prob: {MOVE: 0.03, GRAZE: 0.02, EXIT: 0.03}
+    audio_gain_db: 0.0
+    synthetic_audio_band_hz: [400, 1500]
+    vib_fc_hz: 45
+  sheep:
+    role: domestic
+    group: small_ruminant
+    mass_kg: 50
+    speeds: {MOVE: 0.6, EXIT: 0.7}
+    stride_m: 0.5
+    vocal_prob: {MOVE: 0.03, GRAZE: 0.02, EXIT: 0.03}
+    audio_gain_db: 0.0
+    synthetic_audio_band_hz: [350, 1400]
+    vib_fc_hz: 46
+  dog:
+    role: dog
+    group: dog
+    mass_kg: 25
+    speeds: {CHASE: 4.0, RETURN: 2.0}
+    stride_m: 0.9
+    vocal_prob: {BARK: 0.9}
+    audio_gain_db: 3.0
+    synthetic_audio_band_hz: [500, 1800]
+    vib_fc_hz: 38
+  human:
+    role: distractor
+    group: human
+    mass_kg: 70
+    stride_m: 0.75
+    vocal_prob: {ACTIVE: 0.25}
+    audio_gain_db: -3.0
+    synthetic_audio_band_hz: [200, 3000]
+    vib_fc_hz: 11
+  tractor:
+    role: distractor
+    group: machinery
+    mass_kg: 3000
+    stride_m: 0
+    vocal_prob: {ACTIVE: 1.0}
+    audio_gain_db: 6.0
+    synthetic_audio_band_hz: [40, 400]
+    vib_fc_hz: 15
+    vib_cont_hz: 15
+    vib_cont_amp: 0.5
+behavior:
+  boar: {stay_s: [60, 120], feed_s: [15, 30]}
+  domestic: {stay_s: [150, 300], graze_s: [20, 40]}
+  dog:
+    detect_radius_m: 45.0
+    bark_rate_per_s: {wild: 0.2, human: 0.1, vehicle: 0.08, domestic: 0.01}
+    env_false_alarm_per_min: 0.2
+    bark_s: [5, 15]
+    chase_prob: 0.5
+    chase_radius_m: 30.0
+    chase_max_s: 20.0
+  deterrence:               # only used when closed_loop=true; ASSUMED, uncalibrated
+    p_retreat_per_step: 0.15

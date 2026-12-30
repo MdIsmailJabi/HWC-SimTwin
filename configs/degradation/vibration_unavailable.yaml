@@ -1,0 +1,22 @@
+# Degradation profile (simulated stressors; values are stress-test settings, not measurements)
+name: vibration_unavailable
+audio:
+  snr_ref_db: 30.0
+  extra_atten_db_per_m: 0.0
+  dropout_prob: 0.0
+  failure_windows_s: []
+  packet_loss_prob: 0.0
+  latency_steps: 0
+vibration:
+  noise_scale: 1.0
+  dropout_prob: 1.0
+  failure_windows_s: []
+  packet_loss_prob: 0.0
+  latency_steps: 0
+vision:
+  occlusion: 0.0
+  illumination: 1.0
+  dropout_prob: 0.0
+  failure_windows_s: []
+  packet_loss_prob: 0.0
+  latency_steps: 0

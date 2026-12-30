@@ -1,0 +1,2 @@
+mode: hybrid                 # real audio clips + simulated world/vibration/RGB
+audio: {use_bank: true, require_real: true, allow_synthetic_fallback: false}

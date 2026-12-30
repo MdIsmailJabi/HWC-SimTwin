@@ -1,0 +1,2 @@
+mode: synthetic
+audio: {use_bank: false, require_real: false, allow_synthetic_fallback: true}

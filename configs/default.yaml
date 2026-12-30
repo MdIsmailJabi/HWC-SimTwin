@@ -1,0 +1,18 @@
+schema_version: 1
+sim:
+  dt_s: 0.5                # one processing window
+  lead_in_s: 20.0          # noise-only lead-in assumed by the noise-floor tracker
+world:                     # metres; ASSUMED demo geometry, not a real farm
+  field_min: [20.0, 20.0]
+  field_max: [60.0, 60.0]
+  pasture_min: [66.0, 20.0]
+  pasture_max: [80.0, 60.0]
+  spawn_y: -15.0
+  barn: [80.0, 40.0]
+  dog_home: [50.0, 15.0]
+  node_pos: [40.0, 24.0]   # sensor node (audio+vibration+RGB)
+metrics:
+  detection_threshold: 0.5
+  prior_p: 0.05            # p_wild reported when no evidence is available
+  ece_bins: 10
+  intervention_gt_grace_s: 10.0

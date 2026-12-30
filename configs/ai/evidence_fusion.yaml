@@ -1,0 +1,41 @@
+# PROVISIONAL band-energy evidence estimators (V0.1). They stand in for trained models.
+# Synthetic-mode results with these estimators validate pipeline mechanics only.
+evidence:
+  audio:
+    bands_hz: {boar: [150, 700], dog: [600, 1700], bovine: [90, 450], small_ruminant: [450, 1400], human: [250, 2800], machinery: [50, 350]}
+    smooth_windows: 1
+    hold_windows: 6          # audio events are intermittent; hold strongest evidence for 3 s
+    class_temp_db: 3.0
+    excess_thr_db: 6.0
+    slope_db: 1.5
+    idle_f: 0.05
+    rise_db_per_step: 0.05
+    clean_floor_db: -30.0
+    floor_range_db: 30.0
+  vibration:
+    bands_hz: {human: [8, 14], machinery: [12, 19], bovine: [14, 22], boar: [22, 32], dog: [32, 44], small_ruminant: [42, 58]}
+    smooth_windows: 4
+    hold_windows: 2
+    class_temp_db: 3.0
+    excess_thr_db: 6.0
+    slope_db: 1.5
+    idle_f: 0.05
+    rise_db_per_step: 0.05
+    clean_floor_db: -66.0
+    floor_range_db: 20.0
+  vision:
+    idle_f: 0.05
+fusion:
+  modalities: [audio, vibration, vision]
+  prior_p: 0.05
+  fixed_weights: {audio: 0.34, vibration: 0.33, vision: 0.33}
+  fixed_renormalize: true
+  adaptive:
+    trust: {audio: 1.0, vibration: 1.0, vision: 1.0}
+    gamma: 1.0
+    eps: 0.02
+uncertainty:                # provisional heuristic, coefficients sum to 1
+  c_entropy: 0.4
+  c_disagreement: 0.3
+  c_quality: 0.2
+  c_missing: 0.1

@@ -1,0 +1,10 @@
+name: s05_boar_and_cattle
+kind: sim
+duration_s: 240
+dog: {present: true}
+agents:
+  - {id: boar1, species: wild_boar, start_s: 60, entry_x: 35}
+  - {id: cow1, species: cow, start_s: 20, pos: [72, 40]}
+  - {id: goat1, species: goat, start_s: 25, pos: [70, 50]}
+distractors:
+  - {id: tractor1, species: tractor, t_start: 150, t_end: 200, path: [[100, 10], [0, 10]]}

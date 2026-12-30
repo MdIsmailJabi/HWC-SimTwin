@@ -1,0 +1,10 @@
+name: s03_domestic_only         # negative scenario: no wildlife
+kind: sim
+duration_s: 240
+dog: {present: true}
+agents:
+  - {id: cow1, species: cow, start_s: 25, pos: [72, 40]}
+  - {id: buffalo1, species: buffalo, start_s: 30, pos: [74, 55]}
+  - {id: goat1, species: goat, start_s: 20, pos: [70, 30]}
+  - {id: sheep1, species: sheep, start_s: 22, pos: [76, 45]}
+distractors: []
